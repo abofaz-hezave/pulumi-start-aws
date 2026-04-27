@@ -1,0 +1,10 @@
+name: start-aws
+description: aws-test
+runtime:
+  name: nodejs
+  options:
+    packagemanager: pnpm
+config:
+  pulumi:tags:
+    value:
+      pulumi:template: aws-typescript
