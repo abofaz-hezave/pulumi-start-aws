@@ -1,9 +1,7 @@
-import * as pulumi from "@pulumi/pulumi";
-import * as aws from "@pulumi/aws";
-import * as awsx from "@pulumi/awsx";
+import { AwsS3Website } from "./website";
 
-// Create an AWS resource (S3 Bucket)
-const bucket = new aws.s3.Bucket("my-bucket");
+const website = new AwsS3Website("my-website", {
+  files: ["index.html"],
+});
 
-// Export the name of the bucket
-export const bucketName = bucket.id;
+export const url = website.url;
